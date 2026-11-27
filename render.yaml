@@ -1,0 +1,20 @@
+# Render blueprint. Point Render at the repository and it reads this file.
+# MONGODB_URI must be added by hand in the dashboard — it holds a password,
+# so it does not belong in the repository.
+services:
+  - type: web
+    name: shilp-greens-portal
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true          # Render makes a strong one for you
+      - key: SEED_ON_START
+        value: "true"                # writes the sample society on first boot
+      - key: MONGODB_URI
+        sync: false                  # paste it in the dashboard

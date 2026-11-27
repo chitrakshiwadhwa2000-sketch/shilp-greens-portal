@@ -1,0 +1,25 @@
+{
+  "name": "shilp-greens-portal",
+  "version": "1.0.0",
+  "description": "Shilp Greens Co-operative Housing Society portal \u2014 requests, visitors, carpool, events and the resident community exchange",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js",
+    "verify": "node tests/api.test.js",
+    "check": "node -e \"['server.js','seed.js'].forEach(f=>require('child_process').execSync('node --check '+f));console.log('syntax ok')\""
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "connect-mongo": "5.1.0",
+    "dotenv": "16.4.5",
+    "express": "4.22.3",
+    "express-session": "1.19.0",
+    "mongoose": "8.24.11"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
